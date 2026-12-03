@@ -1,55 +1,40 @@
-import { useEffect, useRef, useState } from 'react'
-import { animate, useInView, useReducedMotion } from 'motion/react'
-import SectionHeading from './SectionHeading'
 import AnimatedIcon from './AnimatedIcon'
-import { RevealGroup, RevealItem } from './Reveal'
+import Reveal, { RevealGroup, RevealItem } from './Reveal'
 import { whyChooseUs } from '../data/whyChooseUs'
 
-/** Ticks the item's index up to its value when it scrolls into view. */
-function CountUp({ value }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true })
-  const reduce = useReducedMotion()
-  const [n, setN] = useState(reduce ? value : 0)
-
-  useEffect(() => {
-    if (!inView || reduce) return
-    const controls = animate(0, value, {
-      duration: 0.8,
-      ease: 'easeOut',
-      onUpdate: (v) => setN(Math.round(v)),
-    })
-    return () => controls.stop()
-  }, [inView, reduce, value])
-
-  return (
-    <span ref={ref} className="block text-xs font-medium tracking-[0.18em] text-charcoal/35">
-      {String(n).padStart(2, '0')}
-    </span>
-  )
-}
-
+/**
+ * Dark editorial block: a sticky statement on the left, the six reasons as a
+ * ruled two-column list on the right — rather than a 3×2 icon grid.
+ */
 export default function WhyChooseUs({ className = '' }) {
   return (
-    <section className={`container-page py-24 lg:py-32 ${className}`}>
-      <SectionHeading
-        kicker="Why choose us"
-        title="Built on craftsmanship, delivered on time"
-        intro="Six reasons clients keep coming back to us for their wellness and electrical projects."
-      />
+    <section className={`bg-charcoal text-white ${className}`}>
+      <div className="container-page grid gap-14 py-24 lg:grid-cols-12 lg:gap-16 lg:py-32">
+        <div className="lg:col-span-4">
+          <Reveal className="lg:sticky lg:top-32">
+            <p className="kicker text-white/55">Why choose us</p>
+            <h2 className="display-xl mt-5 text-[2rem] sm:text-4xl lg:text-[2.75rem]">
+              Built on craftsmanship, delivered on time
+            </h2>
+            <p className="mt-6 max-w-sm text-base leading-relaxed text-white/60">
+              Six reasons clients keep coming back to us for their wellness and electrical
+              projects.
+            </p>
+          </Reveal>
+        </div>
 
-      <RevealGroup className="mt-16 grid gap-x-12 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-        {whyChooseUs.map((item, i) => (
-          <RevealItem key={item.icon} className="group">
-            <CountUp value={i + 1} />
-            <div className="mt-6">
-              <AnimatedIcon name={item.icon} className="h-10 w-10 text-charcoal" />
-            </div>
-            <h3 className="mt-6 font-display text-lg font-semibold">{item.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-charcoal/65">{item.text}</p>
-          </RevealItem>
-        ))}
-      </RevealGroup>
+        <RevealGroup className="grid gap-x-12 sm:grid-cols-2 lg:col-span-8">
+          {whyChooseUs.map((item) => (
+            <RevealItem key={item.icon} className="flex gap-5 border-t border-white/12 py-8">
+              <AnimatedIcon name={item.icon} className="h-9 w-9 shrink-0 text-cream" />
+              <div>
+                <h3 className="font-display text-lg font-semibold">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/60">{item.text}</p>
+              </div>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+      </div>
     </section>
   )
 }

@@ -3,7 +3,8 @@ import { Button } from '../components/ui'
 
 export default function NotFound() {
   return (
-    <section className="container-page flex min-h-[60vh] flex-col justify-center py-24">
+    <section className="bg-sand">
+      <div className="container-page flex min-h-[70vh] flex-col justify-center py-24">
       <Reveal as="p" className="kicker">
         404
       </Reveal>
@@ -19,6 +20,7 @@ export default function NotFound() {
           Our services
         </Button>
       </Reveal>
+      </div>
     </section>
   )
 }

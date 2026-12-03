@@ -57,7 +57,7 @@ export default function Header() {
             ? 'bg-transparent'
             : scrolled || menuOpen
               ? 'bg-white/90 backdrop-blur-md'
-              : 'bg-white'
+              : 'bg-sand'
         }`}
       >
         <div className="container-page flex h-20 items-center justify-between">
@@ -105,6 +105,17 @@ export default function Header() {
                 </NavLink>
               ))}
             </nav>
+
+            <Link
+              to="/contact"
+              className={`hidden rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-200 lg:inline-flex ${
+                overHero
+                  ? 'bg-cream text-charcoal hover:bg-white'
+                  : 'bg-charcoal text-white hover:bg-ink'
+              }`}
+            >
+              Get a quote
+            </Link>
 
             <button
               type="button"
@@ -166,6 +177,13 @@ export default function Header() {
                 ))}
               </nav>
 
+              <div className="space-y-6">
+              <Link
+                to="/contact"
+                className="flex w-full items-center justify-center rounded-full bg-charcoal px-6 py-4 text-sm font-medium text-white"
+              >
+                Get a quote
+              </Link>
               <div className="space-y-1 text-sm text-charcoal/70">
                 <a href={company.tel} className="block text-charcoal">
                   {company.phoneDisplay}
@@ -174,6 +192,7 @@ export default function Header() {
                   {company.email}
                 </a>
                 <p>{company.address}</p>
+              </div>
               </div>
             </div>
           </motion.div>
