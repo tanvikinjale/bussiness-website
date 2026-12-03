@@ -1,111 +1,103 @@
-import { motion, useReducedMotion } from 'motion/react'
 import PageHero from '../components/PageHero'
 import WhyChooseUs from '../components/WhyChooseUs'
 import CTABand from '../components/CTABand'
-import Reveal, { EASE } from '../components/Reveal'
-import { Pill } from '../components/ui'
+import Reveal, { RevealGroup, RevealItem } from '../components/Reveal'
 import { company } from '../data/company'
 import { gallery } from '../data/gallery'
 
-const aboutMosaic = ['sauna-1', 'steam-4', 'sauna-4', 'steam-2'].map((id) =>
-  gallery.find((item) => item.id === id),
-)
+const photos = ['steam-4', 'sauna-4'].map((id) => gallery.find((item) => item.id === id))
 
 export default function About() {
-  const reduce = useReducedMotion()
-
   return (
     <>
-      <PageHero kicker="Who we are" title="About Our Company" />
+      <PageHero
+        kicker="About us"
+        title="Wellness and electrical specialists, under one roof"
+        intro={company.about[0]}
+        image="/images/service-jacuzzi.webp"
+        imageAlt="Jacuzzi installation by YASH Electricals & Spa Systems"
+      />
 
-      <section className="container-page pb-24 lg:pb-32">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Real project photography rather than a single brand shot — the
-              gallery images are of installations we actually delivered. */}
-          <div className="grid grid-cols-2 items-start gap-3 lg:col-span-6 lg:gap-4">
-            {aboutMosaic.map((item, i) => (
-              <Reveal
-                key={item.id}
-                delay={0.06 * i}
-                // The right-hand column drops half a step for a masonry rhythm.
-                className={`overflow-hidden rounded-2xl bg-cream ${i % 2 === 1 ? 'lg:mt-12' : ''}`}
-              >
-                <motion.img
-                  src={item.thumb}
-                  alt={item.alt}
-                  loading="lazy"
-                  className="h-52 w-full object-cover sm:h-64 lg:h-72"
-                  initial={{ scale: reduce ? 1 : 1.1, clipPath: 'inset(0 0 100% 0)' }}
-                  whileInView={{ scale: 1, clipPath: 'inset(0 0 0% 0)' }}
-                  viewport={{ once: true }}
-                  transition={{ duration: reduce ? 0 : 1, delay: reduce ? 0 : 0.06 * i, ease: EASE }}
-                />
-              </Reveal>
-            ))}
-          </div>
+      <section className="container-page py-24 lg:py-32">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
+          <Reveal className="lg:col-span-5">
+            <p className="kicker">Our approach</p>
+            <h2 className="display-xl mt-5 text-[2rem] sm:text-4xl lg:text-[2.75rem]">
+              Reliable workmanship, start to finish
+            </h2>
+            <p className="mt-6 text-base leading-relaxed text-charcoal/70 lg:text-[1.0625rem]">
+              {company.about[1]}
+            </p>
 
-          <div className="lg:col-span-6 lg:pt-6">
-            {company.about.map((paragraph, i) => (
-              <Reveal
-                key={paragraph.slice(0, 24)}
-                as="p"
-                delay={0.05 * i}
-                className="mb-6 text-base leading-relaxed text-charcoal/75 last:mb-0"
-              >
-                {paragraph}
-              </Reveal>
-            ))}
-
-            <Reveal delay={0.15} className="mt-10">
-              <p className="kicker mb-4">Sectors we serve</p>
-              <div className="flex flex-wrap gap-2">
-                {company.sectors.map((sector) => (
-                  <Pill key={sector}>{sector}</Pill>
-                ))}
+            <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-bone bg-bone">
+              <div className="bg-white p-6">
+                <dt className="text-xs font-medium tracking-[0.14em] text-charcoal/50 uppercase">Sectors</dt>
+                <dd className="mt-3 space-y-1 text-sm text-charcoal/85">
+                  {company.sectors.map((s) => (
+                    <span key={s} className="block">
+                      {s}
+                    </span>
+                  ))}
+                </dd>
               </div>
-            </Reveal>
-
-            <Reveal delay={0.2} className="mt-10">
-              <p className="kicker mb-4">Disciplines</p>
-              <ul className="divide-y divide-bone border-y border-bone">
-                {company.disciplines.map((discipline) => (
-                  <li key={discipline} className="py-3.5 text-sm text-charcoal/80">
-                    {discipline}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <WhyChooseUs className="border-y border-bone" />
-
-      {/* Slide 16 — "Our Promise" */}
-      <section className="bg-cream">
-        <div className="container-page py-24 text-center lg:py-32">
-          <Reveal as="p" className="kicker">
-            Our promise
+              <div className="bg-white p-6">
+                <dt className="text-xs font-medium tracking-[0.14em] text-charcoal/50 uppercase">Based in</dt>
+                <dd className="mt-3 text-sm text-charcoal/85">{company.address}</dd>
+              </div>
+            </dl>
           </Reveal>
 
-          {company.promise.map((line, i) => (
-            <Reveal
-              key={line.slice(0, 24)}
-              as="p"
-              delay={0.08 * (i + 1)}
-              className={
-                i === 0
-                  ? 'display-xl mx-auto mt-6 max-w-4xl text-2xl sm:text-3xl lg:text-[2.25rem]'
-                  : 'mx-auto mt-8 max-w-2xl text-base leading-relaxed text-charcoal/70'
-              }
-            >
-              {line}
+          <div className="lg:col-span-7">
+            <div className="grid grid-cols-2 gap-4">
+              {photos.map((item, i) => (
+                <Reveal key={item.id} delay={0.08 * i} className={`overflow-hidden rounded-3xl bg-cream ${i === 1 ? 'mt-16' : ''}`}>
+                  <img src={item.thumb} alt={item.alt} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal className="mt-14">
+              <p className="kicker">What we do</p>
+              <RevealGroup as="ul" stagger={0.04} className="mt-6 flex flex-wrap gap-2">
+                {company.disciplines.map((d) => (
+                  <RevealItem
+                    as="li"
+                    key={d}
+                    className="rounded-full bg-sand px-4 py-2 text-sm font-medium text-charcoal/85"
+                  >
+                    {d}
+                  </RevealItem>
+                ))}
+              </RevealGroup>
             </Reveal>
-          ))}
+          </div>
         </div>
       </section>
 
-      <CTABand tone="charcoal" />
+      <WhyChooseUs />
+
+      {/* Slide 16 — "Our Promise", set as a pull quote. */}
+      <section className="bg-sand">
+        <div className="container-page py-24 lg:py-32">
+          <Reveal as="figure" className="mx-auto max-w-4xl">
+            <svg viewBox="0 0 32 24" className="h-8 w-10 text-gold" aria-hidden="true">
+              <path
+                d="M0 24V14C0 6 4 1.5 12 0l1.5 3C9 4.5 7 7.5 7 11h5v13H0zm19 0V14c0-8 4-12.5 12-14l1 3c-4.5 1.5-6.5 4.5-6.5 8H31v13H19z"
+                fill="currentColor"
+              />
+            </svg>
+            <blockquote className="display-xl mt-8 text-2xl leading-snug sm:text-3xl lg:text-[2.5rem] lg:leading-[1.2]">
+              {company.promise[0]}
+            </blockquote>
+            <figcaption className="mt-8 flex items-center gap-4 text-sm text-charcoal/65">
+              <span className="h-px w-10 bg-charcoal/30" />
+              {company.promise[1]}
+            </figcaption>
+          </Reveal>
+        </div>
+      </section>
+
+      <CTABand surface="white" />
     </>
   )
 }

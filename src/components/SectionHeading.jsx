@@ -1,39 +1,53 @@
-import { motion, useReducedMotion } from 'motion/react'
-import Reveal, { EASE } from './Reveal'
+import Reveal from './Reveal'
 
 /**
- * Kicker + title + the deck's 2px rounded rule, which wipes in from the left.
+ * Kicker + title (+ optional intro). `layout="split"` puts the intro beside the
+ * title on large screens, which breaks the stacked title-slide look.
+ * The whole block reveals as one unit rather than line by line.
  */
-export default function SectionHeading({ kicker, title, intro, align = 'left', className = '' }) {
-  const reduce = useReducedMotion()
+export default function SectionHeading({
+  kicker,
+  title,
+  intro,
+  align = 'left',
+  layout = 'stack',
+  tone = 'light',
+  action,
+  className = '',
+}) {
   const centered = align === 'center'
+  const split = layout === 'split'
+  const dark = tone === 'dark'
 
   return (
-    <div className={`${centered ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'} ${className}`}>
-      {kicker && (
-        <Reveal as="p" className="kicker mb-4">
-          {kicker}
-        </Reveal>
+    <Reveal
+      className={`${
+        split
+          ? 'grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12'
+          : centered
+            ? 'mx-auto max-w-2xl text-center'
+            : 'max-w-2xl'
+      } ${className}`}
+    >
+      <div className={split ? 'lg:col-span-7' : ''}>
+        {kicker && <p className={`kicker mb-5 ${dark ? 'text-white/55' : ''}`}>{kicker}</p>}
+        <h2 className="display-xl text-[2rem] leading-[1.08] sm:text-4xl lg:text-[2.75rem]">{title}</h2>
+      </div>
+
+      {(intro || action) && (
+        <div className={split ? 'lg:col-span-5 lg:pb-1' : 'mt-5'}>
+          {intro && (
+            <p
+              className={`text-base leading-relaxed lg:text-[1.0625rem] ${
+                dark ? 'text-white/65' : 'text-charcoal/70'
+              }`}
+            >
+              {intro}
+            </p>
+          )}
+          {action && <div className={intro ? 'mt-6' : ''}>{action}</div>}
+        </div>
       )}
-
-      <Reveal as="h2" delay={0.05} className="display-xl text-3xl sm:text-4xl lg:text-[2.75rem]">
-        {title}
-      </Reveal>
-
-      <motion.div
-        className={`mt-6 h-0.5 rounded-full bg-charcoal/50 ${centered ? 'mx-auto' : ''}`}
-        style={{ transformOrigin: centered ? 'center' : 'left' }}
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.15, ease: EASE }}
-      />
-
-      {intro && (
-        <Reveal as="p" delay={0.15} className="mt-6 text-base leading-relaxed text-charcoal/70">
-          {intro}
-        </Reveal>
-      )}
-    </div>
+    </Reveal>
   )
 }

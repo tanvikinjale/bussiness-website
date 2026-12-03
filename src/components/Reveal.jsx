@@ -11,8 +11,8 @@ export const EASE = [0.22, 1, 0.36, 1]
 export default function Reveal({
   as = 'div',
   delay = 0,
-  y = 24,
-  duration = 0.65,
+  y = 16,
+  duration = 0.6,
   once = true,
   className,
   children,
@@ -63,7 +63,7 @@ export function RevealGroup({ as = 'div', stagger = 0.08, delay = 0, className, 
 }
 
 /** Child of RevealGroup. */
-export function RevealItem({ as = 'div', y = 24, className, children, ...rest }) {
+export function RevealItem({ as = 'div', y = 16, className, children, ...rest }) {
   const reduce = useReducedMotion()
   const Tag = motion[as] ?? motion.div
 

@@ -1,10 +1,18 @@
 import { Link } from 'react-router-dom'
 
-/** Cream chip — the tag treatment used on the steam and jacuzzi slides. */
-export function Pill({ children, className = '' }) {
+/**
+ * Small tag. `tone="cream"` is the filled chip from the deck; the default is a
+ * quieter outline so tags support the copy instead of competing with it.
+ */
+export function Pill({ children, tone = 'outline', className = '' }) {
+  const tones = {
+    outline: 'border border-charcoal/15 text-charcoal/75',
+    cream: 'bg-cream text-charcoal',
+    dark: 'border border-white/20 text-white/75',
+  }
   return (
     <span
-      className={`inline-flex items-center rounded-full bg-cream px-4 py-2 text-sm font-medium text-charcoal ${className}`}
+      className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-[0.8125rem] font-medium ${tones[tone]} ${className}`}
     >
       {children}
     </span>
@@ -12,12 +20,13 @@ export function Pill({ children, className = '' }) {
 }
 
 const base =
-  'group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition-colors duration-300'
+  'group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition-[background-color,border-color,color,box-shadow] duration-300'
 
 const variants = {
-  solid: 'bg-charcoal text-white hover:bg-charcoal/85',
+  solid: 'bg-charcoal text-white hover:bg-ink hover:shadow-lg hover:shadow-charcoal/20',
   outline: 'border border-charcoal/25 text-charcoal hover:border-charcoal hover:bg-charcoal/5',
-  cream: 'bg-cream text-charcoal hover:bg-cream/80',
+  cream: 'bg-cream text-charcoal hover:bg-white',
+  white: 'bg-white text-charcoal hover:bg-cream',
   ghostOnDark: 'border border-white/25 text-white hover:border-white hover:bg-white/10',
 }
 
@@ -60,7 +69,7 @@ export function Button({ to, href, variant = 'solid', className = '', children, 
   )
 }
 
-function Arrow() {
+export function Arrow() {
   return (
     <svg
       viewBox="0 0 16 16"

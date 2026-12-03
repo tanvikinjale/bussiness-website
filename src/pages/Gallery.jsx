@@ -45,7 +45,7 @@ export default function Gallery() {
         intro="A selection of steam and sauna rooms delivered for homes, hotels and wellness spaces."
       />
 
-      <section className="container-page py-16 lg:py-20">
+      <section className="container-page py-14 lg:py-16">
         <div className="flex flex-wrap gap-2">
           {galleryCategories.map((category) => {
             const active = category === filter
@@ -53,11 +53,14 @@ export default function Gallery() {
               <button
                 key={category}
                 type="button"
+                aria-pressed={active}
                 onClick={() => {
                   setFilter(category)
                   setOpenIndex(null)
                 }}
-                className="relative rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-300"
+                className={`relative rounded-full border px-5 py-2.5 text-sm font-medium transition-colors duration-300 ${
+                  active ? 'border-charcoal' : 'border-charcoal/15 hover:border-charcoal/40'
+                }`}
               >
                 {active && (
                   <motion.span
@@ -74,7 +77,7 @@ export default function Gallery() {
               </button>
             )
           })}
-          <span className="ml-auto self-center text-xs text-charcoal/40">
+          <span className="ml-auto self-center text-sm text-charcoal/55">
             {items.length} {items.length === 1 ? 'project' : 'projects'}
           </span>
         </div>
@@ -94,7 +97,7 @@ export default function Gallery() {
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: reduce ? 1 : 0.96 }}
                       transition={{ duration: reduce ? 0 : 0.4, ease: EASE }}
-                      className="group block w-full overflow-hidden rounded-xl bg-cream"
+                      className="group block w-full overflow-hidden rounded-2xl bg-cream"
                       aria-label={`Open ${item.category} image`}
                     >
                       <span className="relative block overflow-hidden">
@@ -124,7 +127,7 @@ export default function Gallery() {
         onNavigate={setOpenIndex}
       />
 
-      <CTABand tone="cream" />
+      <CTABand surface="sand" />
     </>
   )
 }
